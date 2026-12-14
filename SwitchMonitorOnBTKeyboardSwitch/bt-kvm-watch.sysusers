@@ -1,0 +1,4 @@
+# /etc/sysusers.d/bt-kvm-watch.conf — użytkownik usługi i grupa dostępu do DDC
+#Typ Nazwa         ID  GECOS                          Katalog      Powłoka
+g    i2c           -
+u    bt-kvm-watch  -   "bt-kvm-watch monitor switch"  /nonexistent /usr/sbin/nologin

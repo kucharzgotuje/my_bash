@@ -1,0 +1,30 @@
+# /etc/bt-kvm-watch.conf  (KLUCZ=wartość)
+# Wartości dla swojego sprzętu pokaże:  bt-kvm-watch --status
+
+# MAC klawiatury z `bluetoothctl devices` (kilka po przecinku, jeśli trzeba)
+KEYBOARD_MAC=AA:BB:CC:DD:EE:FF
+
+# Monitor domowy, rozpoznawany po EDID. Gdy go nie ma, usługa nic nie robi.
+# Numer seryjny wystarcza; sam model złapałby też taki sam monitor w biurze.
+MONITOR_SERIAL=ABC1234
+#MONITOR_MODEL=DELL P2720DC
+
+# Kody wejść (VCP 0x60). Dell P2720DC: 0x0f DisplayPort, 0x11 HDMI, 0x1b USB-C.
+# INPUT_HERE odczytasz przez `sudo bt-kvm-watch --status`, gdy monitor pokazuje ten komputer.
+INPUT_HERE=0x1b
+INPUT_OTHER=0x0f
+
+# Ile sekund odczekać po rozłączeniu, zanim przełączę na drugi komputer
+# (chroni przed mignięciem przy chwilowym zerwaniu połączenia).
+#DISCONNECT_GRACE=0.2
+
+# Powody rozłączenia BlueZ, które oznaczają „klawiatura poszła do innego hosta”.
+# local/suspend (wyłączony Bluetooth, usypianie) nigdy nie przełączają.
+#AWAY_REASONS=timeout,remote,unknown
+
+# Po przełączeniu na drugi komputer: po ilu sekundach sprawdzić, czy monitor tam
+# został (tylko wpis w logu; 0 = wyłączone).
+#VERIFY_DELAY=3
+
+#LOG_LEVEL=info
+#DRY_RUN=0

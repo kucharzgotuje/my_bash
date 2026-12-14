@@ -1,0 +1,3 @@
+# bt-kvm-watch: grupa i2c dostaje dostęp tylko do szyn I2C kart graficznych
+# (DDC monitorów, klasa PCI 0x03xxxx) — nie do szyn touchpada, czujników itp.
+SUBSYSTEM=="i2c-dev", KERNEL=="i2c-[0-9]*", ATTRS{class}=="0x03[0-9a-f]*", GROUP="i2c", MODE="0660"

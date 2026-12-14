@@ -1,0 +1,48 @@
+[Unit]
+Description=Przełączanie wejścia monitora za klawiaturą Bluetooth (DDC/CI)
+After=bluetooth.service systemd-logind.service
+Wants=bluetooth.service
+# Po 5 nieudanych startach w 5 min przestań próbować (zamiast pętli co 10 s)
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=exec
+ExecStart=/usr/local/bin/bt-kvm-watch --config /etc/bt-kvm-watch.conf
+Restart=on-failure
+RestartSec=10
+# 78 = błąd konfiguracji: restart nic nie da, nie zapętlaj się
+RestartPreventExitStatus=78
+
+# Własny użytkownik systemowy (z /etc/sysusers.d/bt-kvm-watch.conf); dostęp tylko
+# do szyn I2C kart graficznych (grupa i2c, 60-bt-kvm-watch-i2c.rules) i do D-Bus.
+# Nie DynamicUser=: dbus-daemon odrzucał połączenie od dynamicznego UID-a.
+User=bt-kvm-watch
+Group=bt-kvm-watch
+SupplementaryGroups=i2c
+RemoveIPC=yes
+DevicePolicy=closed
+DeviceAllow=char-i2c rw
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
