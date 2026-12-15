@@ -1,0 +1,14 @@
+[Unit]
+Description=Wymuś profil A2DP na połączonych głośnikach Bluetooth
+After=pipewire-pulse.service wireplumber.service
+Wants=pipewire-pulse.service
+
+[Service]
+EnvironmentFile=%h/.config/bt-audio-fix/env
+ExecStart=%h/.local/bin/bt-audio-fix.sh
+Restart=always
+RestartSec=3
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target
